@@ -1,0 +1,42 @@
+﻿@using MvcOnlineTicariOtomasyon.Models.Sınıflar
+@model List<SatisHareket>
+
+@{
+    ViewBag.Title = "SatisDetay";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<h2>Satış Detayı</h2>
+<br />
+
+<div style="overflow-x:auto">
+
+    <table class="table table-condensed">
+        <tr>
+            <th>Satış Id</th>
+            <th>Ürün</th>
+            <th>Cari</th>
+            <th>Personel</th>
+            <th>Fiyat</th>
+            <th>Adet</th>
+            <th>Toplam</th>
+            <th>Tarih</th>
+        </tr>
+        @foreach (var x in Model)
+        {
+            <tr>
+                <td>@x.satisId</td>
+                <td>@x.urun.ad</td>
+                <td>@x.cari.ad @x.cari.soyad</td>
+                <td>@x.personel.ad @x.personel.soyad</td>
+                <td>@x.fiyat</td>
+                <td>@x.adet</td>
+                <td>@x.toplamTutar</td>
+                <td>@x.tarih</td>
+            </tr>
+        }
+    </table>
+    <button class="btn btn-default" style="background-color:dodgerblue">Yazdır</button>
+</div>
+

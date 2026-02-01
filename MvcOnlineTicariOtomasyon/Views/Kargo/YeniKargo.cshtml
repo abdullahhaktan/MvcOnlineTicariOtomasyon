@@ -1,0 +1,32 @@
+﻿@model MvcOnlineTicariOtomasyon.Models.Sınıflar.KargoDetay
+
+@{
+    ViewBag.Title = "YeniKargo";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<h2>Yeni Kargo Bilgisi Sayfası</h2>
+<br />
+
+<form class="form-group" method="post">
+    @Html.LabelFor(x => x.takipKodu)
+    <input type="text" name="takipKodu" value="@ViewBag.takipKod" class="form-control" readonly />
+    <br />
+
+    @Html.LabelFor(x=>x.personel)
+    @Html.DropDownListFor(x => x.personel, (List<SelectListItem>)ViewBag.deger1, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.personel, "", new { @class = "text-danger" })
+    <br />
+    @Html.LabelFor(x => x.alici)
+    @Html.TextBoxFor(x => x.alici, new { @class = "form-control" })
+    <br />
+    @Html.LabelFor(x => x.tarih)
+    <input class="form-control" type="date" name="tarih" value="" />
+    <br />
+    @Html.LabelFor(x => x.aciklama)
+    @Html.TextAreaFor(x => x.aciklama, new { @class = "form-control" })
+    <br />
+
+    <button class="btn btn-info">Kaydet</button>
+</form>

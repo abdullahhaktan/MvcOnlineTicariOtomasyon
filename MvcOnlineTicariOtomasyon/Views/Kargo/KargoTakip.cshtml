@@ -1,0 +1,27 @@
+﻿@using MvcOnlineTicariOtomasyon.Models.Sınıflar
+@model List<KargoTakip>
+
+@{
+    ViewBag.Title = "KargoTakip";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<table class="table table-striped">
+    <tr>
+        <th>Açıklama</th>
+        <th>Tarih</th>
+    </tr>
+    @foreach (var x in Model)
+    {
+        <tr>
+            <td>@x.aciklama</td>
+            <td>@x.tarihZaman</td>
+        </tr>
+    }
+</table>
+
+<a href="/Kargo/KargoDetayGir/@ViewBag.id/@ViewBag.tarihZaman">kargo detayı ekle</a>
+
+<br />
+<br />

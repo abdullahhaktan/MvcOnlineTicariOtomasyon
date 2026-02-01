@@ -1,0 +1,69 @@
+﻿@model MvcOnlineTicariOtomasyon.Models.Sınıflar.Urun
+
+@{
+    ViewBag.Title = "UrunGetir";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<h2>Ürün Güncelleme Sayfası</h2>
+<br />
+
+@using (Html.BeginForm("UrunGuncelle", "Urun", FormMethod.Post))
+{
+    <input type="hidden" name="urunId" value="@Model.id" />
+
+    <label for="ad">Ürünün Adı:</label>
+    @Html.TextBoxFor(x => x.ad, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.ad, "", new { @class = "text-danger" })
+
+    <br />
+    <label for="marka">Ürünün Marka:</label>
+    @Html.TextBoxFor(x => x.marka, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.marka, "", new { @class = "text-danger" })
+
+    <br />
+    <label for="stok">Ürünün Stok:</label>
+    @Html.TextBoxFor(x => x.stok, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.stok, "", new { @class = "text-danger" })
+
+    <br />
+    <label for="alisFiyat">Ürünün Alış Fiyatı:</label>
+    @Html.TextBoxFor(x => x.alisFiyat, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.alisFiyat, "", new { @class = "text-danger" })
+
+    <br />
+    <label for="satisFiyat">Ürünün Satış Fiyatı:</label>
+    @Html.TextBoxFor(x => x.satisFiyat, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.satisFiyat, "", new { @class = "text-danger" })
+
+    <br />
+    <label for="kategori">Ürün Kategori:</label>
+    @Html.DropDownListFor(x => x.kategoriid, (List<SelectListItem>)ViewBag.dgr1, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.kategoriid, "", new { @class = "text-danger" })
+
+    <br />
+    <h6>ürünün görselini hızlı resim stesine koyup linkini veriniz...</h6>
+    <br />
+    <label for="kategori">Ürün Görsel:</label>
+    @Html.TextBoxFor(x => x.gorsel, new { @class = "form-control" })
+    @Html.ValidationMessageFor(x => x.gorsel, "", new { @class = "text-danger" })
+
+    <br />
+    <button class="btn btn-warning">Güncelle</button>
+}
+
+<script>
+    $(document).ready(function () {
+        // TempData'dan başarı mesajını al ve SweetAlert ile göster
+        var successMessage = '@(TempData["SuccessMessage"] ?? "")';
+        if (successMessage) {
+            swal({
+                title: "İşlem başarılı!",
+                text: successMessage,
+                icon: "success",
+                button: "Tamam",
+            });
+        }
+    });
+</script>

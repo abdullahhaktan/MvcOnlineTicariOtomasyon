@@ -1,0 +1,27 @@
+﻿@model  MvcOnlineTicariOtomasyon.Models.Sınıflar.KargoDetay
+
+@{
+    ViewBag.Title = "KargoDetayGir";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="~/Scripts/jquery-3.4.1.js"></script>
+
+<br />
+<h2>Yeni Departman</h2>
+
+@using (Html.BeginForm("KargoDetayGir", "Kargo", FormMethod.Post))
+{
+    <div>
+        <input type="hidden" name="takipKodu" value="@ViewBag.id" />
+        <input type="hidden" name="tarihZaman" value="@ViewBag.tarihZaman" />
+        @Html.LabelFor(x => x.aciklama)
+        @Html.TextBoxFor(x => x.aciklama, new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.aciklama, "", new { @class = "text-danger" })
+    </div>
+    <br />
+    <div>
+        <button type="submit" id="btn3" class="btn btn-info">Kaydet</button>
+    </div>
+}

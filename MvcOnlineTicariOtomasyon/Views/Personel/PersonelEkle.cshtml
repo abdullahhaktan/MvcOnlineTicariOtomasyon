@@ -1,0 +1,32 @@
+﻿@model MvcOnlineTicariOtomasyon.Models.Sınıflar.Personel
+@{
+    ViewBag.Title = "PersonelEkle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<h2>Yeni Personel Sayfası</h2>
+<br />
+@using (Html.BeginForm("PersonelEkle", "Personel", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <form class="form-group" method="post">
+        @Html.LabelFor(x => x.ad)
+        @Html.TextBoxFor(x => x.ad, new { @class = "form-control" })
+        <br />
+
+        @Html.LabelFor(x => x.soyad)
+        @Html.TextBoxFor(x => x.soyad, new { @class = "form-control" })
+        <br />
+
+        @Html.LabelFor(x => x.gorsel)
+        @*@Html.TextBoxFor(x => x.gorsel, new { @class = "form-control" })*@
+        <input type="file" name="gorsel" />
+        <br />
+
+        @Html.LabelFor(x => x.departmanId)
+        @Html.DropDownListFor(x => x.departmanId, (List<SelectListItem>)ViewBag.dgr1, new { @class = "form-control" })
+        <br />
+
+        <button class="btn btn-primary">Kaydet</button>
+    </form>
+}

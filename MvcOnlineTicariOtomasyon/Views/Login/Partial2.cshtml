@@ -1,0 +1,22 @@
+﻿<div class="login-form login-form-left">
+    <div class="login-form login-form-left">
+        <div class="agile-row">
+            <div class="login-agileits-top">
+                <form method="post" action="/Login/Partial2/">
+                    <input style="width:400px;margin-left:400px" type="password" class="name" name="eskiSifre" Placeholder="eski şifrenizi giriniz" required />
+                    <input style="width:400px;margin-left:400px" type="password" class="name" name="yeniSifre" Placeholder="yeni şifrenizi giriniz" required />
+                    <input style="width:400px;margin-left:400px" type="password" class="name" name="yeniSifre1" Placeholder="yeni şifrenizi tekrar giriniz" required />
+                    <input style="width: 200px; margin-left:520px" type="submit" value="Kaydet">
+                </form>
+            </div>
+        </div>
+    </div>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="alert-message">
+            @ViewBag.ErrorMessage
+        </div>
+    }
+
+</div>

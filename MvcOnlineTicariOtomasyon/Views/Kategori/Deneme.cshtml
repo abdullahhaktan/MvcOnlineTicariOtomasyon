@@ -1,0 +1,22 @@
+﻿@model MvcOnlineTicariOtomasyon.Models.Sınıflar.Class3
+
+@{
+    ViewBag.Title = "Deneme";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<div>
+    <h2>Kategoriler - Ürünler</h2>
+</div>
+<br />
+<div>
+    @Html.Label("Kategoriler")
+    @Html.DropDownList("DrpKategori", Model.Kategoriler, "--- Kategori Seçiniz ---", new
+    { @class = "form-control" })
+    <br />
+    @Html.Label("Ürünler")
+    @Html.DropDownList("DrpUrun", Model.Kategoriler, "--- Ürün Seçiniz ---", new
+    { @class = "form-control" })
+
+</div>

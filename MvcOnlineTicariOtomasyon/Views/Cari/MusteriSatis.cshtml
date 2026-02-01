@@ -1,0 +1,54 @@
+﻿@using MvcOnlineTicariOtomasyon.Models.Sınıflar
+@model List<SatisHareket>
+
+@{
+    // Sayfanın başlığını ViewBag ile ayarlıyoruz
+    ViewBag.Title = "MusteriSatis";
+    // Sayfanın Layout dosyasını belirliyoruz
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+<br />
+<!-- Sayfanın navigasyon izlerini (breadcrumb) oluşturuyoruz -->
+<ol class="breadcrumb mb-4">
+    <li class="breadcrumb-item active">Cari Adı: @ViewBag.cari</li>
+</ol>
+
+<!-- Tabloyu yatay kaydırma ile uyumlu hale getiriyoruz -->
+<div style="overflow-x:auto">
+    <!-- Tablo oluşturuluyor -->
+    <table class="table table-condensed">
+        <tr>
+            <!-- Tablo başlıkları tanımlanıyor -->
+            <th>Satış Id</th>
+            <th>Ürün</th>
+            <th>Personel</th>
+            <th>Fiyat</th>
+            <th>Adet</th>
+            <th>Toplam</th>
+            <th>Tarih</th>
+            <th>Yazdır</th>
+        </tr>
+        <!-- Modeldeki her bir satış hareketi için tablo satırları oluşturuluyor -->
+        @foreach (var x in Model)
+        {
+            <tr>
+                <!-- Satışın Id'si yazdırılıyor -->
+                <td>@x.satisId</td>
+                <!-- Satılan ürünün adı yazdırılıyor -->
+                <td>@x.urun.ad</td>
+                <!-- Satışı yapan personelin adı ve soyadı yazdırılıyor -->
+                <td>@x.personel.ad @x.personel.soyad</td>
+                <!-- Satış fiyatı yazdırılıyor -->
+                <td>@x.fiyat</td>
+                <!-- Satılan ürün adedi yazdırılıyor -->
+                <td>@x.adet</td>
+                <!-- Satışın toplam tutarı yazdırılıyor -->
+                <td>@x.toplamTutar</td>
+                <!-- Satış tarihi yazdırılıyor -->
+                <td>@x.tarih</td>
+                <!-- Yazdır butonu -->
+                <td><button class="btn btn-success">Yazdır</button></td>
+            </tr>
+        }
+    </table>
+</div>

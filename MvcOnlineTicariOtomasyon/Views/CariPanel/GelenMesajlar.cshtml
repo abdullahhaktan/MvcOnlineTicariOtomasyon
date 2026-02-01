@@ -1,0 +1,191 @@
+﻿@using MvcOnlineTicariOtomasyon.Models.Sınıflar  // Model sınıfını kullanma
+@Model List<mesajlar>  // Görünümde kullanacağımız model tipi: mesajlar listesi
+
+@{
+    ViewBag.Title = "GelenMesajlar";  // Sayfanın başlığı
+    Layout = "~/Views/Shared/_CariLayout.cshtml";  // Layout sayfası belirleme
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>AdminLTE 3 | Mailbox</title>  // Sayfanın başlığı
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Gerekli CSS dosyalarının eklenmesi -->
+    <link rel="stylesheet" href="~/AdminLTE-3.0.4/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" href="~/AdminLTE-3.0.4/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <link rel="stylesheet" href="~/AdminLTE-3.0.4/dist/css/adminlte.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+</head>
+
+<body class="hold-transition sidebar-mini">
+    <!-- İçerik başlık bölümü -->
+    <section class="content-header">
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Mesaj Kutusu</h1>  // Sayfanın ana başlığı
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- İçerik alanı -->
+    <section class="content">
+        <div class="row">
+            <div class="col-md-3">
+                <!-- Yeni mesaj oluşturma butonu -->
+                <a href="/CariPanel/YeniMesaj/" class="btn btn-primary btn-block mb-3">Yeni Mesaj Oluştur</a>
+
+                <!-- Klasör kartı -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Klasörler</h3>
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Klasör listesi -->
+                    <div class="card-body p-0">
+                        <ul class="nav nav-pills flex-column">
+                            <li class="nav-item active">
+                                <a href="/CariPanel/GelenMesajlar/" class="nav-link">
+                                    <i class="fas fa-inbox"></i> Gelen Mesajlar
+                                    <span class="badge bg-primary float-right">@ViewBag.d1</span>  // Mesaj sayısı
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/CariPanel/GidenMesajlar/" class="nav-link">
+                                    <i class="far fa-envelope"></i> Gönderdiğim Mesajlar
+                                    <span class="badge bg-primary float-right">@ViewBag.d2</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/CariPanel/Taslak/" class="nav-link">
+                                    <i class="far fa-file-alt"></i> Taslaklar
+                                    <span class="badge bg-primary float-right">@ViewBag.d3</span>
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/CariPanel/CopKutusu/" class="nav-link">
+                                    <i class="far fa-trash-alt"></i> Çöp Kutusu
+                                    <span class="badge bg-primary float-right">@ViewBag.d4</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gelen mesajlar bölümü -->
+            <div class="col-md-9">
+                <div class="card card-primary card-outline">
+                    <div class="card-header">
+                        <h3 class="card-title">Gelen Kutusu</h3>
+                        <div class="card-tools">
+                            <div class="input-group input-group-sm">
+                                <input type="text" class="form-control" placeholder="Mail Ara">  // Arama kutusu
+                                <div class="input-group-append">
+                                    <div class="btn btn-primary">
+                                        <i class="fas fa-search"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gelen mesajların listesi -->
+                    <div class="card-body p-0">
+                        <div class="mailbox-controls">
+                            <!-- Tüm mesajları seçmek için checkbox -->
+                            <button type="button" class="btn btn-default btn-sm checkbox-toggle">
+                                <i class="far fa-square"></i>
+                            </button>
+
+                            <!-- İşlem butonları -->
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-default btn-sm"><i class="far fa-trash-alt"></i></button>
+                                <button type="button" class="btn btn-default btn-sm"><i class="fas fa-reply"></i></button>
+                                <button type="button" class="btn btn-default btn-sm"><i class="fas fa-share"></i></button>
+                            </div>
+
+                            <button type="button" class="btn btn-default btn-sm"><i class="fas fa-sync-alt"></i></button>
+
+                            <div class="float-right">
+                                1-50/200  // Sayfalama göstergesi
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-default btn-sm"><i class="fas fa-chevron-left"></i></button>
+                                    <button type="button" class="btn btn-default btn-sm"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive mailbox-messages">
+                            @using (Html.BeginForm("DeleteMessages", "CariPanel", FormMethod.Post))  // Silme işlemi için form
+                            {
+                                <table class="table table-hover table-striped">
+                                    <tbody>
+                                        @foreach (var x in Model)  // Tüm mesajları listeleme
+                                        {
+                                            <tr>
+                                                <td>
+                                                    <!-- Mesajı seçmek için checkbox -->
+                                                    <div class="icheck-primary">
+                                                        <input type="checkbox" value="" id="check_@x.mesajId">
+                                                        <label for="check_@x.mesajId"></label>
+                                                    </div>
+                                                </td>
+                                                <td class="mailbox-name">
+                                                    <a href="/CariPanel/MesajDetay/@x.mesajId">@x.gonderici</a>  // Gönderici bilgisi
+                                                </td>
+                                                <td class="mailbox-subject">
+                                                    <b>@x.konu</b> - @( x.icerik.Length > 20 ? x.icerik.Substring(0, 20).ToString() : x.icerik ) ...  // Mesaj içeriği özet
+                                                </td>
+                                                <td class="mailbox-date">@x.tarih.ToShortDateString()</td>  // Mesaj tarihi
+                                                <td>
+                                                    <a href="/CariPanel/CopKutusunaTasi/@x.mesajId/" class="btn btn-danger">Sil</a>  // Silme butonu
+                                                </td>
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="card-footer p-0">
+                        <div class="mailbox-controls">
+                            <button type="button" class="btn btn-default btn-sm checkbox-toggle">
+                                <i class="far fa-square"></i>
+                            </button>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-default btn-sm"><i class="far fa-trash-alt"></i></button>
+                                <button type="button" class="btn btn-default btn-sm"><i class="fas fa-reply"></i></button>
+                                <button type="button" class="btn btn-default btn-sm"><i class="fas fa-share"></i></button>
+                            </div>
+                            <button type="button" class="btn btn-default btn-sm"><i class="fas fa-sync-alt"></i></button>
+                            <div class="float-right">
+                                1-50/200
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-default btn-sm"><i class="fas fa-chevron-left"></i></button>
+                                    <button type="button" class="btn btn-default btn-sm"><i class="fas fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <aside class="control-sidebar control-sidebar-dark"></aside>
+
+    <!-- Gerekli JavaScript dosyalarının eklenmesi -->
+    <script src="~/AdminLTE-3.

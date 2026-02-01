@@ -1,0 +1,68 @@
+﻿@model MvcOnlineTicariOtomasyon.Models.Sınıflar.Cariler
+
+@{
+    // Sayfanın başlığını ayarlıyoruz
+    ViewBag.Title = "CariGetir";
+    // Sayfanın Layout dosyasını belirtiyoruz
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<!-- Sayfa başlığı -->
+<h2>Cari Güncelleme</h2>
+<br />
+
+<!-- Form işlemleri başlıyor; "CariGuncelle" action'ına post yöntemiyle veri gönderilecek -->
+@using (Html.BeginForm("CariGuncelle", "Cari", FormMethod.Post))
+{
+    <div class="form-group">
+        <!-- Gizli bir alan; cari id'si formda taşınıyor -->
+        <input type="hidden" name="urunId" value="@Model.id" />
+
+        <!-- Cari adı için etiket ve giriş alanı -->
+        @Html.LabelFor(x => x.ad)
+        @Html.TextBoxFor(x => x.ad, new { @class = "form-control", placeholder = "Cari adı giriniz..." })
+        <!-- Cari adı için doğrulama mesajı -->
+        @Html.ValidationMessageFor(x => x.ad, "", new { @style = "color:red" })
+        <br />
+
+        <!-- Cari soyadı için etiket ve giriş alanı -->
+        @Html.LabelFor(x => x.soyad)
+        @Html.TextBoxFor(x => x.soyad, new { @class = "form-control", placeholder = "Cari Soyadı giriniz..." })
+        <!-- Cari soyadı için doğrulama mesajı -->
+        @Html.ValidationMessageFor(x => x.soyad, "", new { @style = "color:red" })
+        <br />
+
+        <!-- Cari şehri için etiket ve seçim listesi -->
+        @Html.LabelFor(x => x.sehir)
+        @Html.DropDownListFor(x => x.sehir, new SelectList(ViewBag.sehirler as List<string>), "Şehir seçiniz", new { @class = "form-control" })
+        <!-- Cari şehir için doğrulama mesajı -->
+        @Html.ValidationMessageFor(x => x.sehir, "", new { @style = "color:red" })
+        <br />
+
+        <!-- Cari mail adresi için etiket ve giriş alanı -->
+        @Html.LabelFor(x => x.mail)
+        @Html.TextBoxFor(x => x.mail, new { @class = "form-control", placeholder = "Cari Mail giriniz..." })
+        <!-- Cari mail için doğrulama mesajı -->
+        @Html.ValidationMessageFor(x => x.mail, "", new { @style = "color:red" })
+        <br />
+
+        <!-- Cari meslek için etiket ve giriş alanı -->
+        @Html.LabelFor(x => x.meslek)
+        @Html.TextBoxFor(x => x.meslek, new { @class = "form-control", placeholder = "Cari Mail giriniz..." })
+        <!-- Cari meslek için doğrulama mesajı -->
+        @Html.ValidationMessageFor(x => x.meslek, "", new { @style = "color:red" })
+        <br />
+
+        <!-- Cari telefon numarası için etiket ve giriş alanı -->
+        @Html.LabelFor(x => x.telefonNo)
+        @Html.TextBoxFor(x => x.telefonNo, new { @class = "form-control", placeholder = "Cari Mail giriniz..." })
+        <!-- Cari telefon numarası için doğrulama mesajı -->
+        @Html.ValidationMessageFor(x => x.telefonNo, "", new { @style = "color:red" })
+        <br />
+    </div>
+
+    <!-- Güncelle butonu -->
+    <button class="btn btn-default" style="background-color:yellowgreen;">Güncelle</button>
+}
+<br />

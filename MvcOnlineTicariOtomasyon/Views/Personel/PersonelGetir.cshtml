@@ -1,0 +1,42 @@
+﻿@model MvcOnlineTicariOtomasyon.Models.Sınıflar.Personel
+
+@{
+    ViewBag.Title = "PersonelGetir";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<br />
+<h2>Cari Güncelleme</h2>
+<br />
+
+@using (Html.BeginForm("PersonelGuncelle", "Personel", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    <div class="form-group">
+        @Html.HiddenFor(x => x.id)
+
+        <label for="ad" class="control-label">Personel Adı</label>
+        @Html.TextBoxFor(x => x.ad, new { @class = "form-control", placeholder = "Personel Adı giriniz..." })
+        @Html.ValidationMessageFor(x => x.ad, "", new { @class = "text-danger" })
+        <br />
+
+        <label for="soyad" class="control-label">Personel Soyadı</label>
+        @Html.TextBoxFor(x => x.soyad, new { @class = "form-control", placeholder = "Cari Soyadı giriniz..." })
+        @Html.ValidationMessageFor(x => x.soyad, "", new { @class = "text-danger" })
+        <br />
+
+        @Html.Label("Görsel")
+        <input type="file" name="gorsel" value="" />
+        @Html.ValidationMessageFor(x => x.gorsel, "", new { @style = "color:red" })
+        <br />
+
+        <label for="departmanId" class="control-label">Personel Departman</label>
+        @Html.DropDownListFor(x => x.departmanId, (List<SelectListItem>)ViewBag.dgr1,
+        new { @class = "form-control" })
+        @Html.ValidationMessageFor(x => x.departmanId, "", new { @class = "text-danger" })
+        <br />
+
+    </div>
+
+    <button class="btn btn-default" style="background-color:yellowgreen;">Güncelle</button>
+}

@@ -1,0 +1,139 @@
+﻿@using MvcOnlineTicariOtomasyon.Models.Sınıflar  // Model sınıflarını dahil eder.
+@model List<mesajlar>  // Bu View'a 'mesajlar' modelinden bir liste gönderileceği belirtilir.
+
+@{
+    ViewBag.Title = "CopKutusu";  // Sayfa başlığı belirlenir.
+    Layout = "~/Views/Shared/_CariLayout.cshtml";  // Sayfa için kullanılacak layout tanımlanır.
+}
+
+// Gerekli kütüphanelerin eklenmesi.
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>  // SweetAlert kütüphanesi.
+<script src="~/Scripts/jquery-3.4.1.js"></script>  // jQuery kütüphanesi.
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">  <!-- Türkçe karakter desteği. -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">  <!-- Eski tarayıcılarla uyumluluk için. -->
+    <title>AdminLTE 3 | Mailbox</title>  <!-- Sayfa başlığı. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">  <!-- Mobil uyum için. -->
+    <!-- CSS ve font dosyalarının eklenmesi. -->
+    <link rel="stylesheet" href="~/AdminLTE-3.0.4/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" href="~/AdminLTE-3.0.4/plugins/icheck-bootstrap/icheck-bootstrap.min.css">
+    <link rel="stylesheet" href="~/AdminLTE-3.0.4/dist/css/adminlte.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+</head>
+<body class="hold-transition sidebar-mini">
+    <section class="content-header">
+        <!-- İçerik başlığı bölümü. -->
+        <div class="container-fluid">
+            <div class="row mb-2">
+                <div class="col-sm-6">
+                    <h1>Mesaj Kutusu</h1>  <!-- Mesaj kutusu başlığı. -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="content">
+        <!-- İçerik bölümü. -->
+        <div class="row">
+            <div class="col-md-3">
+                <!-- Yan menü alanı. -->
+                <a href="/CariPanel/YeniMesaj/" class="btn btn-primary btn-block mb-3">Yeni Mesaj Oluştur</a>
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Klasörler</h3>  <!-- Klasörler başlığı. -->
+                        <div class="card-tools">
+                            <button type="button" class="btn btn-tool" data-card-widget="collapse">
+                                <i class="fas fa-minus"></i>  <!-- Kartı küçültmek için. -->
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <!-- Klasörlerin listelendiği alan. -->
+                        <ul class="nav nav-pills flex-column">
+                            <!-- Yan menü öğeleri. -->
+                            <li class="nav-item active">
+                                <a href="/CariPanel/GelenMesajlar/" class="nav-link">
+                                    <i class="fas fa-inbox"></i> Gelen Mesajlar
+                                    <span class="badge bg-primary float-right">@ViewBag.d1</span>  <!-- Gelen mesaj sayısı. -->
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/CariPanel/GidenMesajlar/" class="nav-link">
+                                    <i class="far fa-envelope"></i> Gönderdiğim Mesajlar
+                                    <span class="badge bg-primary float-right">@ViewBag.d2</span>  <!-- Gönderilen mesaj sayısı. -->
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="/CariPanel/Taslak/" class="nav-link">
+                                    <i class="far fa-file-alt"></i> Taslaklar
+                                    <span class="badge bg-primary float-right">@ViewBag.d3</span>  <!-- Taslak sayısı. -->
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a href="#" class="nav-link">
+                                    <i class="far fa-trash-alt"></i> Çöp Kutusu
+                                    <span class="badge bg-primary float-right">@ViewBag.d4</span>  <!-- Çöp kutusu mesaj sayısı. -->
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-9">
+                <!-- Çöp Kutusu içeriği alanı. -->
+                <div class="card card-primary card-outline">
+                    <div class="card-header">
+                        <h3 class="card-title">Çöp Kutusu</h3>  <!-- Kart başlığı. -->
+                        <div class="card-tools">
+                            <div class="input-group input-group-sm">
+                                <!-- Arama alanı. -->
+                                <input type="text" class="form-control" placeholder="Mail Ara">
+                                <div class="input-group-append">
+                                    <div class="btn btn-primary"><i class="fas fa-search"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-body p-0">
+                        <div class="mailbox-controls">
+                            <!-- Çöp kutusu kontrolleri. -->
+                            <button type="button" class="btn btn-default btn-sm checkbox-toggle">
+                                <i class="far fa-square"></i>  <!-- Tüm kutuları seçmek için. -->
+                            </button>
+                            <div class="btn-group">
+                                <button type="button" class="btn btn-default btn-sm"><i class="far fa-trash-alt"></i></button>
+                                <button type="button" class="btn btn-default btn-sm"><i class="fas fa-reply"></i></button>
+                                <button type="button" class="btn btn-default btn-sm"><i class="fas fa-share"></i></button>
+                            </div>
+                            <button type="button" class="btn btn-default btn-sm"><i class="fas fa-sync-alt"></i></button>
+
+                            <div class="float-right">1-50/200</div>  <!-- Sayfa gösterimi. -->
+                        </div>
+
+                        <div class="table-responsive mailbox-messages">
+                            <!-- Mesajların tablo görünümü. -->
+                            <table class="table table-hover table-striped">
+                                <tbody>
+                                    @foreach (var x in Model)  // Modelden gelen her mesajı işlemek için.
+                                    {
+                                        <tr>
+                                            <td>
+                                                <div class="icheck-primary">
+                                                    <input type="checkbox" value="" id="check_@x.mesajId">  <!-- Mesaj seçimi. -->
+                                                    <label for="check_@x.mesajId"></label>
+                                                </div>
+                                            </td>
+                                            <td class="mailbox-name"><a href="/CariPanel/MesajDetay/@x.mesajId/">@x.gonderici</a></td>  <!-- Gönderici adı. -->
+                                            <td class="mailbox-subject">
+                                                <b>@x.konu</b> - @(x.icerik.Length > 20 ? x.icerik.Substring(0, 20) : x.icerik) ...  <!-- Mesaj içeriğinin kısa görünümü. -->
+                                            </td>
+                                            <td class="mailbox-date">@x.tarih.ToShortDateString()</td>  <!-- Tarih bilgisi. -->
+                                            <td><a href="#" class="btn btn-danger sil-btn" data-id="@x.mesajId">Sil</a></td>  <!-- Silme butonu. -->
+                                        </tr>
+

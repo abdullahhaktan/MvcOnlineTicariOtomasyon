@@ -1,0 +1,41 @@
+﻿@model MvcOnlineTicariOtomasyon.Models.Sınıflar.Kategori
+
+@{
+    ViewBag.Title = "KategoriEkle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<script src="https://unpkg.com/sweetalert/dist/sweetalert.min.js"></script>
+<script src="~/Scripts/jquery-3.4.1.js"></script>
+
+<br />
+<h2>Kategori Ekle</h2>
+<br />
+
+<form class="form-group" method="post">
+
+    @Html.HiddenFor(x => x.durum, new { Value = true })
+
+    @Html.LabelFor(x => x.ad)
+    @Html.TextBoxFor(x => x.ad, new { @class = "form-control", placeHolder = "Kategori adı giriniz..." })
+    @Html.ValidationMessageFor(x => x.ad, "", new { @class = "text-danger" })
+    <br />
+    <div>
+        <button type="submit" id="btn3" class="btn btn-info">Kaydet</button>
+    </div>
+</form>
+
+<script>
+    $(document).ready(function () {
+        // TempData'dan başarı mesajını al ve SweetAlert ile göster
+        var successMessage = '@(TempData["SuccessMessage"] ?? "")';
+        if (successMessage) {
+            swal({
+                title: "İşlem başarılı!",
+                text: successMessage,
+                icon: "success",
+                button: "Tamam",
+            });
+        }
+    });
+</script>

@@ -1,0 +1,39 @@
+﻿@model MvcOnlineTicariOtomasyon.Models.Sınıflar.Kategori
+
+@{
+    ViewBag.Title = "KategoriGetir";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<br />
+<h2>Kategori Güncelleme</h2>
+<br />
+
+@using(Html.BeginForm("KategoriGuncelle","Kategori",FormMethod.Post))
+{
+    <div class="form-group">
+        <input type="hidden" name="ktgrId" value="@Model.id" />
+
+        @Html.LabelFor(x=>x.ad)
+        @Html.TextBoxFor(x => x.ad, new { @class = "form-control" })
+        @Html.HiddenFor(x => x.id)
+        @Html.ValidationMessageFor(x => x.ad, "", new { @class = "text-danger" })
+    </div>
+    
+    <button class="btn btn-warning">Güncelle</button>  
+}
+
+<script>
+    $(document).ready(function () {
+        // TempData'dan başarı mesajını al ve SweetAlert ile göster
+        var successMessage = '@(TempData["SuccessMessage"] ?? "")';
+        if (successMessage) {
+            swal({
+                title: "İşlem başarılı!",
+                text: successMessage,
+                icon: "success",
+                button: "Tamam",
+            });
+        }
+    });
+</script>
